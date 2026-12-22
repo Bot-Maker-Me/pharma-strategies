@@ -1,7 +1,6 @@
 'use client';
 
 import { useRef } from 'react';
-import Link from 'next/link';
 import { useGSAP } from '@gsap/react';
 import { ArrowRight } from 'lucide-react';
 import { gsap } from '@/lib/gsap';
@@ -79,13 +78,13 @@ function ServiceRow({ service }: { service: Service }) {
           </ul>
 
           {service.link ? (
-            <Link
+            <a
               href={service.link.href}
               className="group/portal mt-7 inline-flex items-center font-mono text-[11px] uppercase tracking-widest text-accentRed transition-colors hover:text-primaryText focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentRed"
             >
               {service.link.label}
               <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover/portal:translate-x-1" />
-            </Link>
+            </a>
           ) : null}
         </div>
       </div>

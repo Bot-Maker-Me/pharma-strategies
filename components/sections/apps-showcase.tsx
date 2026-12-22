@@ -1,7 +1,6 @@
 'use client';
 
 import { type ReactNode } from 'react';
-import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { SectionHeading } from '@/components/shared/section-heading';
 import { RevealFrame } from '@/components/motion/reveal-frame';
@@ -154,6 +153,7 @@ const appCards = [
     name: 'Pharma Portal',
     category: 'Operations',
     description: 'Supplier orders and invoices, reconciled against the balances they update.',
+    href: '/go/pharma-portal',
     window: 'Pharma Portal — Orders',
     ui: (
       <>
@@ -232,13 +232,13 @@ export function AppsShowcase() {
               </Window>
 
               <div className="mt-6 flex items-center border-t border-hairline pt-4">
-                <Link
-                  href="/apps"
+                <a
+                  href={app.href ?? '/apps'}
                   className="inline-flex items-center font-mono text-[10px] uppercase tracking-widest text-accentRed transition-colors hover:text-primaryText"
                 >
-                  Open in apps
+                  {app.href ? 'Open app' : 'Open in apps'}
                   <ArrowRight className="ml-2 h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                </Link>
+                </a>
               </div>
             </RevealFrame>
           ))}

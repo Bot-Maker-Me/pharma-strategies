@@ -51,6 +51,7 @@ export const apps: ComplianceApp[] = [
     features: ['Document control', 'Team approvals', 'Operational dashboards'],
     priceMonthly: 199,
     priceYearly: 1990,
+    externalSignupUrl: 'https://pharma-portal-jade.vercel.app',
     isActive: true,
   },
 ];

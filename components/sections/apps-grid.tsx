@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { BookLock, HeartPulse, LayoutDashboard, ArrowUpRight, type LucideIcon } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
@@ -78,14 +77,15 @@ export function AppsGrid({ apps = fallbackApps }: { apps?: PublicApp[] }) {
                   >
                     Available
                   </Badge>
-                  <Link
+                  {/* Plain anchor: /go/[slug] redirects to another site. */}
+                  <a
                     href={`/go/${app.slug}`}
                     aria-label={`Open ${app.name}`}
                     className="inline-flex items-center font-mono text-[10px] uppercase tracking-widest text-secondaryText transition-colors hover:text-accentRed"
                   >
                     Open app
                     <ArrowUpRight className="ml-2 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </Link>
+                  </a>
                 </div>
               </motion.article>
             );
